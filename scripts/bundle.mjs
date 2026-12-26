@@ -38,6 +38,7 @@ function tree(root, filter) {
 }
 const source = {};
 for (const file of [
+  '.gitattributes',
   '.gitignore',
   '.prettierignore',
   '.prettierrc.json',
@@ -100,7 +101,10 @@ const offline = tree('build/offline', (key) =>
 if (Object.keys(offline).length !== 4) throw Error('Build offline assets first');
 write('Offline.zip', archive(offline));
 const portable = fs.readFileSync(input + '-win-x64.zip');
-const expanded = unzipSync(portable);
+// Windows PowerShell can produce ZIP entry names with backslashes.
+const expanded = Object.fromEntries(
+  Object.entries(unzipSync(portable)).map(([key, data]) => [key.replaceAll('\\', '/'), data]),
+);
 for (const file of [
   'InkLayer.exe',
   'WebView2Loader.dll',
