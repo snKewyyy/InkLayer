@@ -21,8 +21,14 @@ export async function encode(
   const { width, height } = project.canvas;
   if (source.naturalWidth !== width || source.naturalHeight !== height) throw Error('尺寸不匹配');
   const target = document.createElement('canvas');
+  // A detached canvas can resolve a different CJK fallback font and baseline.
+  // Attach before creating the context so it inherits the preview's language.
+  target.lang = document.documentElement.lang;
+  target.style.cssText = 'position:fixed;inset:0;visibility:hidden;pointer-events:none';
+  target.setAttribute('aria-hidden', 'true');
   target.width = width;
   target.height = height;
+  document.body.append(target);
   try {
     const ctx = target.getContext('2d');
     if (!ctx) throw Error('内存不足');
@@ -42,6 +48,7 @@ export async function encode(
       ),
     );
   } finally {
+    target.remove();
     target.width = target.height = 0;
   }
 }

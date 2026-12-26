@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { chromium } from 'playwright';
 fs.mkdirSync('test-results', { recursive: true });
 import assert from 'node:assert/strict';
-// Keep the visible canvas and the detached PNG encoder on one raster backend
+// Keep the visible canvas and the PNG encoder on one raster backend
 // during the byte-for-byte comparison, even on virtual Windows displays.
 const b = await chromium.launch({
   channel: process.env.INKLAYER_BROWSER || 'chrome',
@@ -211,6 +211,7 @@ try {
         const done = p.waitForEvent('download');
         await click('下载图片');
         const d = await done;
+        assert.equal(await p.locator('body > canvas').count(), 0);
         const bytes = fs.readFileSync(await d.path());
         const data = await p.evaluate(
           async ({ base, format }) => {
