@@ -1,0 +1,22 @@
+# Existing documents and brand assets are not auto-formatted
+AGENTS.md
+docs/
+/assets/
+
+# Dependencies, build output and generated files
+node_modules/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vitest/
+pnpm-lock.yaml
+*.log
+*.tsbuildinfo
+.env
+.env.*
+
+# Personal project files
+*.inklayer.json

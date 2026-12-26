@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Caches
+.vite/
+.cache/
+.eslintcache
+.prettiercache
+.parcel-cache/
+
+# Test output and coverage
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vitest/
+*.lcov
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Personal project files and local overrides
+*.inklayer.json
+*.local
+*.local.*
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

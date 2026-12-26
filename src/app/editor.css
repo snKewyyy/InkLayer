@@ -1,0 +1,189 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.properties {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.properties label,
+.segments {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.properties :is(input, select),
+.editor-dialog :is(input, select, textarea) {
+  background: var(--workspace);
+  color: var(--text);
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  min-width: 0;
+  width: 55%;
+  padding: 4px 8px;
+  height: 32px;
+}
+.properties input[type='color'] {
+  cursor: pointer;
+  padding: 2px;
+}
+.segments .button {
+  padding: 0 6px;
+  flex: 1;
+}
+.studio .button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.script textarea:enabled {
+  outline-color: var(--accent);
+}
+.side-inner > .button:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.layer-row {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 5px;
+  border-radius: 6px;
+  padding: 4px;
+}
+.layer-row.active {
+  background: #b7a1ff1c;
+  box-shadow: inset 2px 0 var(--accent);
+}
+.layer-row button {
+  cursor: pointer;
+  min-height: 30px;
+  padding: 4px;
+}
+.layer-row button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.layer-row small {
+  display: block;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.layer-tools {
+  display: flex;
+  justify-content: space-around;
+  margin: 10px 0;
+}
+.layer-tools .icon-tooltip {
+  left: 0;
+  right: auto;
+}
+.editor-dialog {
+  margin: auto;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--divider);
+  border-radius: 14px;
+  width: min(416px, 94vw);
+  padding: 22px;
+  box-shadow: 0 14px 50px #0006;
+}
+.editor-dialog::backdrop {
+  background: #08090cb0;
+}
+.editor-dialog h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.editor-dialog > div,
+.editor-dialog label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+.editor-dialog p {
+  margin: 10px 0;
+  color: var(--muted);
+}
+.editor-dialog .button {
+  height: 34px;
+}
+.editor-dialog .button--primary {
+  min-width: 100px;
+}
+.studio-bar .editor-dialog {
+  font-size: 14px;
+}
+.studio .editor-dialog .button {
+  width: auto;
+  padding: 0 10px;
+}
+.editor-dialog input[type='checkbox'] {
+  width: 18px;
+}
+.editor-dialog > div {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.editor-dialog input[hidden] {
+  display: none;
+}
+.variant small {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.editor-dialog {
+  max-height: 88dvh;
+  overflow: auto;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --workspace: #e5e6ed;
+  --panel: #fafaff;
+  --raised: #eeeef6;
+  --divider: #cecedb;
+  --text: #232434;
+  --muted: #545568;
+  --accent: #6450c4;
+  --on-accent: white;
+  --disabled-text: #69697b;
+  --peach: #a74225;
+}
+[data-theme='light'] .paper {
+  color: #cdc0ff;
+}
+[data-theme='light'] .button:hover:enabled {
+  background: #d3cff5;
+  color: #19152a;
+}
+@media (max-width: 480px) {
+  .studio-bar {
+    gap: 2px;
+    padding: 0 5px;
+  }
+  .studio h1 {
+    font-size: 14px;
+  }
+  .studio-bar img {
+    width: 24px;
+  }
+  .studio-bar .button {
+    width: 30px;
+  }
+}
+@media (max-width: 356px) {
+  .studio h1 {
+    font-size: 0;
+  }
+}

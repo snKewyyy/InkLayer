@@ -1,0 +1,11 @@
+InkLayer 0.9.0-preview.2
+
+双击 InkLayer.exe。请保留同一目录下的 DLL 和 www 文件夹。
+需要 Windows x64、.NET Framework 4.6.2 或更新版本及 Microsoft Edge WebView2 Runtime。
+拖入图片，点击添加文字，修改下方台词，调整样式，再导出图片。
+工程文件不包含底图或字体，请保留原件。差分请在关闭前导出 ZIP。
+
+Run InkLayer.exe with the DLLs and www folder alongside it.
+Requires Windows x64, .NET Framework 4.6.2+ and Microsoft Edge WebView2 Runtime.
+Use Settings to switch languages. Drop an image, add text, edit the caption and export.
+Keep originals and fonts. Export your variant ZIP before closing.
