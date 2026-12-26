@@ -3,14 +3,19 @@ import fs from 'node:fs';
 import { chromium } from 'playwright';
 fs.mkdirSync('test-results', { recursive: true });
 import assert from 'node:assert/strict';
-const b = await chromium.launch({ channel: process.env.INKLAYER_BROWSER || 'chrome' });
+// Keep the visible canvas and the detached PNG encoder on one raster backend
+// during the byte-for-byte comparison, even on virtual Windows displays.
+const b = await chromium.launch({
+  channel: process.env.INKLAYER_BROWSER || 'chrome',
+  args: process.env.INKLAYER_NATIVE_GPU ? [] : ['--disable-accelerated-2d-canvas'],
+});
 const path = 'test-results/';
 try {
   for (const prod of [false, true]) {
     const s = prod ? await preview() : await createServer();
     try {
       if (!prod) await s.listen();
-      const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+      const p = await b.newPage({ viewport: { width: 1280, height: 720 }, locale: 'zh-CN' });
       const issues = [];
       p.setDefaultTimeout(15000);
       p.on('pageerror', (e) => issues.push(e.message));
@@ -197,6 +202,8 @@ try {
       await shot('background-');
       await click('撤销');
       await click('撤销');
+      await p.getByLabel('压暗 0', { exact: true }).waitFor();
+      await p.getByLabel('模糊 0', { exact: true }).waitFor();
 
       for (const format of ['png', 'layer', 'jpeg']) {
         await click('导出');
@@ -223,7 +230,28 @@ try {
                 .querySelector('canvas.overlay')
                 .getContext('2d')
                 .getImageData(0, 0, c.width, c.height).data;
-              for (let k = 0; k < a.length; k += 4) if (a[k + 3] !== b[k + 3]) diff++;
+              let maxDelta = 0;
+              const bounds = (pixels) => {
+                let left = c.width,
+                  top = c.height,
+                  right = -1,
+                  bottom = -1;
+                for (let n = 0; n < pixels.length / 4; n++) {
+                  if (!pixels[4 * n + 3]) continue;
+                  left = Math.min(left, n % c.width);
+                  right = Math.max(right, n % c.width);
+                  top = Math.min(top, Math.floor(n / c.width));
+                  bottom = Math.max(bottom, Math.floor(n / c.width));
+                }
+                return [left, top, right, bottom];
+              };
+              for (let k = 3; k < a.length; k += 4) {
+                if (a[k] !== b[k]) diff++;
+                maxDelta = Math.max(maxDelta, Math.abs(a[k] - b[k]));
+              }
+              if (diff || bounds(a)[2] < 0) {
+                throw Error(JSON.stringify({ diff, maxDelta, png: bounds(a), preview: bounds(b) }));
+              }
             }
             return [i.width, i.height, blank, diff];
           },
